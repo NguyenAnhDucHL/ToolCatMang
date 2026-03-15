@@ -1,0 +1,19 @@
+{
+  "name": "tool-cat-mang",
+  "version": "1.0.0",
+  "description": "Công cụ quét và quản lý thiết bị trong mạng nội bộ (chỉ dùng cho mạng của bạn)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["network", "lan", "scanner", "admin"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}
