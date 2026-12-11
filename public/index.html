@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,13 +8,15 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 </head>
+
 <body>
   <div class="app">
     <header class="header">
       <h1>Tool Quản Lý Mạng Nội Bộ</h1>
-      <p class="subtitle">Quét thiết bị trong mạng LAN • Chỉ dùng cho mạng bạn sở hữu hoặc được phép quản trị</p>
+      <p class="subtitle">Quét thiết bị • Theo dõi lưu lượng • Chỉ dùng cho mạng bạn sở hữu hoặc được phép</p>
     </header>
 
     <section class="info-bar">
@@ -36,8 +39,12 @@
       <button type="button" id="btn-refresh" class="btn btn-secondary">Làm mới</button>
     </section>
 
-    <section class="disclaimer">
-      <strong>Lưu ý:</strong> Công cụ này chỉ liệt kê thiết bị (đọc bảng ARP). Để chặn thiết bị khỏi mạng, bạn cần đăng nhập vào router (gateway) và dùng tính năng chặn theo MAC/IP của router. Nút "Mở" chỉ mở được với router hoặc thiết bị có giao diện web; điện thoại, máy tính thường báo "refused to connect" là bình thường.
+    <section class="disclaimer warning">
+      <strong>CẢNH BÁO QUAN TRỌNG:</strong><br>
+      Tính năng "Theo dõi lưu lượng" (ARP Spoofing) là kỹ thuật Man-in-the-Middle, có thể ghi lại toàn bộ dữ liệu không
+      mã hóa của thiết bị mục tiêu.
+      <strong>Chỉ sử dụng trên mạng bạn sở hữu hoàn toàn và có sự đồng ý rõ ràng của tất cả người dùng.</strong> Việc sử
+      dụng sai mục đích có thể vi phạm pháp luật.
     </section>
 
     <section class="devices-section">
@@ -45,26 +52,39 @@
       <div id="loading" class="loading hidden">Đang quét mạng...</div>
       <div id="error" class="error hidden"></div>
       <div id="fallback-msg" class="fallback-msg hidden"></div>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Danh sách thiết bị trong mạng">
         <table class="devices-table">
           <thead>
             <tr>
               <th>#</th>
-              <th>IP</th>
+              <th>IP / Tên máy</th>
               <th>MAC</th>
-              <th>Thao tác</th>
+              <th>Thiết bị</th>
+              <th>Truy cập web</th>
+              <th>Theo dõi lưu lượng</th>
             </tr>
           </thead>
-          <tbody id="devices-tbody">
-          </tbody>
+          <tbody id="devices-tbody"></tbody>
         </table>
       </div>
     </section>
 
+    <section id="traffic-section" class="traffic-section hidden">
+      <h2>Nhật ký lưu lượng: <span id="traffic-target" class="target-badge">--</span></h2>
+      <div class="traffic-log-container">
+        <div id="traffic-logs" class="traffic-logs">
+          <div class="empty-log">Đang chờ lưu lượng...</div>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer">
-      <p>Chạy server trên máy trong mạng LAN, sau đó mở trình duyệt tại địa chỉ hiển thị khi start server.</p>
+      <p>Chạy server trên máy trong mạng LAN → truy cập http://<IP-máy>:3789 từ trình duyệt</p>
+      <p class="small">File pcap (nếu có) được lưu tại thư mục chạy server.</p>
     </footer>
   </div>
+
   <script src="js/app.js"></script>
 </body>
+
 </html>
